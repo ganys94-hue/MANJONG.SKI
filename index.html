@@ -891,7 +891,7 @@ function initInput() {
   cv.addEventListener('wheel', e => { Cam.dist = clamp(Cam.dist + Math.sign(e.deltaY) * 1.2, 4, 18); e.preventDefault(); }, { passive: false });
   cv.addEventListener('contextmenu', e => e.preventDefault());
   /* 터치 중 페이지 스크롤·확대 방지 */
-  document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll')) e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll, #card, #pauseCard, #fallback, .slider')) e.preventDefault(); }, { passive: false });
   document.addEventListener('gesturestart', e => e.preventDefault());
   /* 가상 조이스틱 */
   const joy = $('#joy'), knob = $('#joyKnob'); let jid = null, jc = null;
